@@ -85,6 +85,7 @@
     "plugins/vis_type_timeseries/public/application/components/aggs/serial_diff.js"
   ],
   "translations": [
+    "translations/vi-VN.json",
     "translations/zh-TW.json",
     "translations/zh-CN.json",
     "translations/tr-TR.json",

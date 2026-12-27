@@ -67,3 +67,19 @@ addLocaleData({ locale: "zh-Hant-MO", parentLocale: "zh-Hant-HK" });
 addLocaleData({ locale: "zh-MO", parentLocale: "zh-Hant-HK" });
 addLocaleData({ locale: "zh-SG", parentLocale: "zh-Hans-SG" });
 addLocaleData({ locale: "zh-TW", parentLocale: "zh-Hant" });
+
+// Register Vietnamese plural and relative-time rules with both formatters.
+const vietnameseFields = {};
+for (const [field, unit] of Object.entries({
+  year: 'năm', month: 'tháng', day: 'ngày', hour: 'giờ', minute: 'phút', second: 'giây',
+})) {
+  const data = {
+    displayName: unit,
+    relativeTime: { future: { other: 'sau {0} ' + unit }, past: { other: '{0} ' + unit + ' trước' } },
+  };
+  if (field === 'day') data.relative = { '-1': 'hôm qua', '0': 'hôm nay', '1': 'ngày mai' };
+  if (field === 'second') data.relative = { '0': 'bây giờ' };
+  vietnameseFields[field] = vietnameseFields[field + '-short'] = data;
+}
+addLocaleData({ locale: 'vi', pluralRuleFunction: (n, ordinal) => ordinal && n === 1 ? 'one' : 'other', fields: vietnameseFields });
+addLocaleData({ locale: 'vi-VN', parentLocale: 'vi' });
